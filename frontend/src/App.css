@@ -1,0 +1,266 @@
+/* ===== PAGE BACKGROUND ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  position: relative;
+  transition: background 0.8s ease-in-out;
+}
+
+/* ===== MAIN CARD ===== */
+.app-container {
+  margin-top: 80px;
+  background: #ffffff;
+  width: 460px;
+  padding: 40px 46px;
+  border-radius: 26px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    0 30px 60px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+/* 🔥 THIS IS THE BACKGROUND EFFECT (BEHIND THE SQUARE) */
+.app-container::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background:
+    radial-gradient(circle at top left, #7dd3fc, transparent 60%),
+    radial-gradient(circle at bottom right, #38bdf8, transparent 60%);
+  filter: blur(40px);
+  z-index: -1;
+  border-radius: 40px;
+}
+
+/* ===== TITLE ===== */
+h2 {
+  color: #0f172a;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 260px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0284c7;
+}
+
+/* ===== BUTTON ===== */
+button {
+  padding: 12px 26px;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+button:hover {
+  background: #0369a1;
+}
+
+/* ===== WEATHER BOX ===== */
+.weather-box {
+  margin-top: 28px;
+  padding: 26px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===== CITY ===== */
+h3 {
+  color: #0f172a;
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+/* ===== ICON ===== */
+.weather-icon {
+  font-size: 52px;
+  margin: 8px 0;
+}
+
+/* ===== TEMPERATURE ===== */
+.temperature {
+  font-size: 38px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+/* ===== FEELS LIKE ===== */
+.feels-like {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+/* ===== MIN MAX ===== */
+.min-max {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+/* ===== DIVIDER ===== */
+hr {
+  border: none;
+  height: 1px;
+  margin: 18px 0;
+  background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+}
+
+/* ===== TEXT ===== */
+p {
+  margin: 6px 0;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* ===== FOOTER ===== */
+small {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ===== WEATHER BACKGROUNDS ===== */
+.clear {
+  background: linear-gradient(180deg, #60a5fa, #0284c7);
+}
+
+.clouds {
+  background: linear-gradient(180deg, #94a3b8, #475569);
+}
+
+.rain {
+  background: linear-gradient(180deg, #334155, #0f172a);
+}
+
+.mist {
+  background: linear-gradient(180deg, #cbd5e1, #64748b);
+}
+
+.snow {
+  background: linear-gradient(180deg, #e5e7eb, #9ca3af);
+}
+
+.default-bg {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+}
+
+.clear {
+  background: linear-gradient(to bottom, #60a5fa, #38bdf8, #0ea5e9);
+}
+
+.clouds {
+  background: linear-gradient(to bottom, #94a3b8, #cbd5e1);
+}
+
+.rain {
+  background: linear-gradient(to bottom, #334155, #0f172a);
+}
+
+.mist {
+  background: linear-gradient(to bottom, #e5e7eb, #9ca3af);
+}
+
+.snow {
+  background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+}
+
+.default-bg {
+  background: linear-gradient(to bottom, #60a5fa, #0ea5e9);
+}
+
+/* ===== CLOUD GRAPHICS ===== */
+/* ===== CLOUD SHAPE (REALISTIC) ===== */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  filter: blur(6px);
+  z-index: 0;
+  animation: moveClouds 70s linear infinite;
+
+  /* cloud bumps */
+  box-shadow:
+    60px -20px 0 10px rgba(255, 255, 255, 0.8),
+    120px 0 0 0 rgba(255, 255, 255, 0.75),
+    180px -10px 0 5px rgba(255, 255, 255, 0.7);
+}
+
+/* front cloud */
+body::before {
+  top: 160px;
+  left: -300px;
+}
+
+/* back cloud (bigger & slower) */
+body::after {
+  top: 320px;
+  left: -450px;
+  opacity: 0.6;
+  animation-duration: 110s;
+}
+
+
+/* ===== CLOUD ANIMATION ===== */
+@keyframes moveClouds {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160vw);
+  }
+}
+/* ===== EXTRA FLOATING CLOUD LAYER (ONLY ADDITION) ===== */
+.cloud-float {
+  position: fixed;
+  top: 180px;
+  left: -700px;
+  width: 600px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 140px;
+  filter: blur(10px);
+  animation: cloudFloatMove 100s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes cloudFloatMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200vw);
+  }
+}
